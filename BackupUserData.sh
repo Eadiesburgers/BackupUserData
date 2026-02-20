@@ -6,10 +6,6 @@
 
 
 set -euo pipefail
-#-e: Exit when any executed command return non-zero code. 
-#-u: Error out in case an undefined variable is substituted. While this is not always an error as a fair deal of correct code can be written while substituting undefined variables, typos or messed up refactorings manifests this way fairly often.
-#-o#: Prevents errors in a pipeline from being masked. If any command in a pipeline fails, that return code will be used as the return code of the whole pipeline.
-
 
 #-------- CONFIG --------
 #if just plugged backup drive in, reload /etc/fstab - use #sudo mount -a or double click in nautilus file manager to mount to fstab mount location.
@@ -26,9 +22,6 @@ SOURCES=(
   "/home/userBob/.local"
   "/home/userBob/.ssh"
 )
-
-#Backup destination (local disk, external drive, or mounted NAS)
-#setup in /etc/fstab or using disk util in gnome to use disk ID, so if it's connected, its the same mount point
 
 #I trust this is in your /etc/fstab but drive ID.
 BACKUP_DEST="/media/lawtonr/USB_Backup"
@@ -62,17 +55,6 @@ echo "Starting..."
 tail -f "$LOGFILE" & 
 TAIL_PID=$!
 
-#gnome-terminal --profile=FOLLOWTHATLOG -- tail -f $LOGFILE
-#-e now deprecated: gnome-terminal -e "bash -c 'echo hello world; sleep 2'"
-#instead now use -- "command"
-#gnome-terminal --tab --title="test" --command="bash -c 'cd /etc; ls; $SHELL'"
-#gnome-terminal --tab --title="test" --command="bash -c 'tail -f $LOGFILE'"
-
-#follow the log
-#command tail -f $LOGFILE
-
-#tail -f $LOGFILE
-
 #rsync options - modify these to your requirements
 RSYNC_OPTS=(
   -a        #archive mode (recursive, preserve perms, times, symlinks, etc.)
@@ -81,7 +63,6 @@ RSYNC_OPTS=(
   --human-readable
 )
 
-#-------- SCRIPT --------
 #Check destination location exists
 if mount | grep $BACKUP_DEST > /dev/null; then
   echo "===== Backup started: $(date) =====" >> "$LOGFILE"
